@@ -220,6 +220,38 @@ CortexFlow/
 ├── Dockerfile, docker-compose.yml, *.bat
 ```
 
+### GitHub Actions integration (`.github/workflows/`)
+
+Three workflows run on GitHub. `cortexflow.yml` is the guard itself.
+
+| Workflow | Runs when | What it does |
+|---|---|---|
+| `ci.yml` (**ci**) | every push and pull request | Runs the 21 test groups, the 56-case bench and the self-evaluation |
+| `demo-pipeline.yml` (**demo-pipeline**) | started by hand ("Run workflow"), with a scenario to choose | A pipeline that fails for a real reason (flaky network, missing dependency, failing test, missing secret) or passes |
+| `cortexflow.yml` (**cortexflow**) | a pull request that touches `.github/workflows/**`; a **ci** or **demo-pipeline** run finishes; every day at 03:17 UTC | The four jobs below |
+
+| Job in `cortexflow.yml` | Trigger | Action |
+|---|---|---|
+| `guard-pr` | pull request that changes a workflow | Scans the change and **fails the check** at severity high or above, with the evidence lines. This stops a malicious workflow before it merges |
+| `detect` | daily schedule | Scans the default branch for malicious or weak workflows; its verdict decides whether `quarantine` runs |
+| `quarantine` | `detect` finds a critical or high verdict | Waits for a human to approve the `cortexflow-approval` environment, then disables the workflow |
+| `heal` | a watched run finished with **failure** | `python -m cortexflow respond --apply --fix --verify "bash demo_app/verify.sh"`: diagnoses the run, re-runs transient failures, opens a pull request for a fixable one, blocks an attack, opens an issue, writes the incident report, sends the email, and uploads `incidents/` as the **incident-report** artifact |
+
+Each job gets only the permissions it needs (`contents: read` by default; `heal` adds `actions`, `contents`, `pull-requests` and `issues` write).
+
+**Set up in the repository** (Settings > Secrets and variables > Actions, and Settings > Actions > General):
+
+| Where | Name | Purpose |
+|---|---|---|
+| Secret | `ANTHROPIC_API_KEY` | Turns on the LLM review and patches (without it the guard runs on rules) |
+| Variables | `CORTEXFLOW_NOTIFY_TO`, `CORTEXFLOW_NOTIFY_SECURITY`, `CORTEXFLOW_NOTIFY_ADMIN` | Who gets the incident emails (owners, security team, Admin) |
+| Secrets | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | Real email sending (otherwise the email is saved in the incident report only) |
+| Environment | `cortexflow-approval` with a required reviewer | The human approval before `quarantine` disables anything |
+| Workflow permissions | read and write, and "allow GitHub Actions to create pull requests" | Lets `heal` open repair pull requests |
+| Not set on purpose | `DEPLOY_TOKEN` | The `missing-secret` demo scenario depends on it being absent |
+
+`GITHUB_TOKEN` is provided by GitHub. To watch workflows other than `ci` and `demo-pipeline`, add their names to `workflows:` under `workflow_run`. A re-run is limited to 2 attempts, so a job that keeps failing cannot loop. This workflow path was tested piece by piece but not end to end on a live repository; `DEMO_REPO_GUIDE.md` has the rehearsal steps.
+
 ## 10. Demo and Project Walkthrough
 
 1. A pipeline run fails for a real reason (flaky network on the first attempt).
