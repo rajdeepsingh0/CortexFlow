@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortexflow"
+version = "1.0.0"
+description = "Agentic AI guard for CI/CD security and self-healing pipelines"
+requires-python = ">=3.10"
+dependencies = []          # standard library only
+
+[project.scripts]
+cortexflow = "cortexflow.cli:main"
+
+[tool.setuptools]
+packages = ["cortexflow"]

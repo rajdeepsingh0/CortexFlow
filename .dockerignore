@@ -1,0 +1,8 @@
+.git
+.env
+out
+__pycache__
+*.pyc
+cortexflow-audit.jsonl
+cortexflow-report.json
+*.zip

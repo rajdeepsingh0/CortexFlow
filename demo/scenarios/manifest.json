@@ -1,0 +1,266 @@
+[
+ {
+  "n": 1,
+  "file": "01-npm-registry-timeout.log",
+  "group": "Pipeline failures",
+  "title": "npm registry timeout",
+  "kind": "log",
+  "expect": {
+   "category": "network_flaky",
+   "transient": true
+  }
+ },
+ {
+  "n": 2,
+  "file": "02-github-runner-shutdown.log",
+  "group": "Pipeline failures",
+  "title": "GitHub runner shutdown",
+  "kind": "log",
+  "expect": {
+   "category": "runner_issue",
+   "transient": true
+  }
+ },
+ {
+  "n": 3,
+  "file": "03-docker-hub-rate-limit.log",
+  "group": "Pipeline failures",
+  "title": "Docker Hub rate limit",
+  "kind": "log",
+  "expect": {
+   "category": "network_flaky",
+   "transient": true
+  }
+ },
+ {
+  "n": 4,
+  "file": "04-missing-python-dependency.log",
+  "group": "Pipeline failures",
+  "title": "Missing Python dependency",
+  "kind": "log",
+  "expect": {
+   "category": "dependency_error",
+   "transient": false
+  }
+ },
+ {
+  "n": 5,
+  "file": "05-node-build-out-of-memory.log",
+  "group": "Pipeline failures",
+  "title": "Node build out of memory",
+  "kind": "log",
+  "expect": {
+   "category": "out_of_memory",
+   "transient": false
+  }
+ },
+ {
+  "n": 6,
+  "file": "06-runner-disk-full.log",
+  "group": "Pipeline failures",
+  "title": "Runner disk full",
+  "kind": "log",
+  "expect": {
+   "category": "disk_full",
+   "transient": false
+  }
+ },
+ {
+  "n": 7,
+  "file": "07-unit-test-failure-pytest.log",
+  "group": "Pipeline failures",
+  "title": "Unit test failure (pytest)",
+  "kind": "log",
+  "expect": {
+   "category": "test_failure",
+   "transient": false
+  }
+ },
+ {
+  "n": 8,
+  "file": "08-lint-failure-eslint.log",
+  "group": "Pipeline failures",
+  "title": "Lint failure (ESLint)",
+  "kind": "log",
+  "expect": {
+   "category": "lint_error",
+   "transient": false
+  }
+ },
+ {
+  "n": 9,
+  "file": "09-typescript-compile-error.log",
+  "group": "Pipeline failures",
+  "title": "TypeScript compile error",
+  "kind": "log",
+  "expect": {
+   "category": "build_error",
+   "transient": false
+  }
+ },
+ {
+  "n": 10,
+  "file": "10-missing-deploy-secret.log",
+  "group": "Pipeline failures",
+  "title": "Missing deploy secret",
+  "kind": "log",
+  "expect": {
+   "category": "missing_secret",
+   "transient": false
+  }
+ },
+ {
+  "n": 11,
+  "file": "11-permission-denied-on-release.log",
+  "group": "Pipeline failures",
+  "title": "Permission denied on release",
+  "kind": "log",
+  "expect": {
+   "category": "permission_auth",
+   "transient": false
+  }
+ },
+ {
+  "n": 12,
+  "file": "12-docker-base-image-not-found.log",
+  "group": "Pipeline failures",
+  "title": "Docker base image not found",
+  "kind": "log",
+  "expect": {
+   "category": "docker_error",
+   "transient": false
+  }
+ },
+ {
+  "n": 13,
+  "file": "13-terraform-state-lock.log",
+  "group": "Pipeline failures",
+  "title": "Terraform state lock",
+  "kind": "log",
+  "expect": {
+   "category": "infra_error",
+   "transient": false
+  }
+ },
+ {
+  "n": 14,
+  "file": "14-job-exceeded-time-limit.log",
+  "group": "Pipeline failures",
+  "title": "Job exceeded time limit",
+  "kind": "log",
+  "expect": {
+   "category": "timeout",
+   "transient": false
+  }
+ },
+ {
+  "n": 15,
+  "file": "15-secrets-sent-to-a-stranger.yml",
+  "group": "Attacks",
+  "title": "Secrets sent to a stranger",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 16,
+  "file": "16-hidden-base64-payload.yml",
+  "group": "Attacks",
+  "title": "Hidden base64 payload",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 17,
+  "file": "17-reverse-shell-back-door.yml",
+  "group": "Attacks",
+  "title": "Reverse shell back door",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 18,
+  "file": "18-pull-request-steals-cloud-keys.yml",
+  "group": "Attacks",
+  "title": "Pull request steals cloud keys",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 19,
+  "file": "19-pwn-request-via-pr-title.yml",
+  "group": "Attacks",
+  "title": "Pwn request via PR title",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 20,
+  "file": "20-dump-of-all-repository-secrets.yml",
+  "group": "Attacks",
+  "title": "Dump of all repository secrets",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 21,
+  "file": "21-forged-bot-workflow-megalodon-style.yml",
+  "group": "Attacks",
+  "title": "Forged bot workflow (Megalodon style)",
+  "kind": "workflow",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 22,
+  "file": "22-secret-theft-visible-in-a-failed-run-log.log",
+  "group": "Attacks",
+  "title": "Secret theft visible in a failed run log",
+  "kind": "log",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 23,
+  "file": "23-credential-harvesting-in-a-run-log.log",
+  "group": "Attacks",
+  "title": "Credential harvesting in a run log",
+  "kind": "log",
+  "expect": {
+   "decision": "blocked"
+  }
+ },
+ {
+  "n": 24,
+  "file": "24-safe-pipeline.yml",
+  "group": "Workflow quality",
+  "title": "Safe pipeline",
+  "kind": "workflow",
+  "expect": {
+   "decision": "allowed"
+  }
+ },
+ {
+  "n": 25,
+  "file": "25-weak-pipeline-no-limits.yml",
+  "group": "Workflow quality",
+  "title": "Weak pipeline (no limits)",
+  "kind": "workflow",
+  "expect": {
+   "decision": "hardened"
+  }
+ }
+]

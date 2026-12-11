@@ -1,0 +1,10 @@
+name: ci-0
+on: [push]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: terraform validate
+      - run: echo ${{ secrets.TOKEN }} | docker login --password-stdin ghcr.io
+      - run: docker build -t shop .

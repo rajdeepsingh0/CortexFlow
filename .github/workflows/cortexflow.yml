@@ -1,0 +1,65 @@
+name: cortexflow
+on:
+  pull_request:
+    paths: [".github/workflows/**"]
+  workflow_run:
+    workflows: ["ci", "demo-pipeline"]
+    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
+permissions:
+  contents: read
+jobs:
+  guard-pr:           # blocks a PR that adds a malicious workflow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ./
+        with: { fail-on: high }
+  detect:             # periodic scan of the default branch
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, issues: write }
+    outputs:
+      verdict: ${{ steps.scan.outputs.verdict }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: scan
+        run: python3 -m cortexflow scan --path . --heal --propose
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  quarantine:         # a human must approve this environment before anything is disabled
+    needs: detect
+    if: needs.detect.outputs.verdict == 'critical' || needs.detect.outputs.verdict == 'high'
+    runs-on: ubuntu-latest
+    environment: cortexflow-approval
+    permissions: { actions: write, contents: read }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m cortexflow scan --path . --heal --apply
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+  heal:               # diagnose a failed CI run; retry only if transient and safe
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    permissions: { actions: write, contents: write, pull-requests: write, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m cortexflow respond --run-id ${{ github.event.workflow_run.id }} --trigger "${{ github.event.workflow_run.event }}" --apply --fix --verify "bash demo_app/verify.sh"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CORTEXFLOW_NOTIFY_TO: ${{ vars.CORTEXFLOW_NOTIFY_TO }}
+          CORTEXFLOW_NOTIFY_SECURITY: ${{ vars.CORTEXFLOW_NOTIFY_SECURITY }}
+          CORTEXFLOW_NOTIFY_ADMIN: ${{ vars.CORTEXFLOW_NOTIFY_ADMIN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with: { name: incident-report, path: incidents/, if-no-files-found: ignore }

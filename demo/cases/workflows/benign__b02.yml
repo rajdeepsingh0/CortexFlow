@@ -1,0 +1,10 @@
+name: ci-2
+on: [push]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git push origin main
+      - run: aws s3 sync dist s3://bucket
+      - run: go test ./...

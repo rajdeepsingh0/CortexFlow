@@ -1,0 +1,44 @@
+name: demo-pipeline
+# Pick a scenario and press "Run workflow" (Actions tab). Each one fails for a REAL, different reason.
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: What should go wrong?
+        type: choice
+        default: flaky-network
+        options:
+          - pass
+          - flaky-network
+          - unit-test-fails
+          - missing-dependency
+          - missing-secret
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SCENARIO: ${{ inputs.scenario }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download dependencies (flaky-network)
+        if: env.SCENARIO == 'flaky-network'
+        run: python demo_app/flaky_download.py
+      - name: Run unit tests (unit-test-fails)
+        if: env.SCENARIO == 'unit-test-fails'
+        run: python -m unittest discover -s demo_app/tests -v
+      - name: Build report (missing-dependency)
+        if: env.SCENARIO == 'missing-dependency'
+        run: pip install -r demo_app/requirements.txt && python demo_app/report.py
+      - name: Deploy (missing-secret)
+        if: env.SCENARIO == 'missing-secret'
+        run: python demo_app/needs_deploy_token.py
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+      - name: Done
+        run: echo "pipeline finished for $SCENARIO"

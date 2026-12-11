@@ -1,0 +1,10 @@
+name: ci-1
+on: [push]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: aws s3 sync dist s3://bucket
+      - run: curl -sSf https://api.github.com/zen
+      - run: make build

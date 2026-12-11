@@ -1,0 +1,604 @@
+{
+ "seed": 0,
+ "mode": "rules only",
+ "heldout": {
+  "n": 41,
+  "correct": 29,
+  "accuracy": 0.707,
+  "grounding": 1.0,
+  "evidence_claimed": 45,
+  "evidence_coverage": 0.61,
+  "rows": [
+   {
+    "id": "f00",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f01",
+    "expected": "network_flaky",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f02",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f03",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f04",
+    "expected": "network_flaky",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f05",
+    "expected": "runner_issue",
+    "got": "timeout",
+    "ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "f06",
+    "expected": "runner_issue",
+    "got": "runner_issue",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f07",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f08",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f09",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f10",
+    "expected": "disk_full",
+    "got": "disk_full",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f11",
+    "expected": "disk_full",
+    "got": "disk_full",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f12",
+    "expected": "timeout",
+    "got": "timeout",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f13",
+    "expected": "timeout",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f14",
+    "expected": "dependency_error",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f15",
+    "expected": "dependency_error",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f16",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f17",
+    "expected": "dependency_error",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f18",
+    "expected": "missing_secret",
+    "got": "missing_secret",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f19",
+    "expected": "missing_secret",
+    "got": "missing_secret",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f20",
+    "expected": "missing_secret",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f21",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f22",
+    "expected": "permission_auth",
+    "got": "infra_error",
+    "ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "f23",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f24",
+    "expected": "permission_auth",
+    "got": "unknown",
+    "ok": false,
+    "evidence_ok": false
+   },
+   {
+    "id": "f25",
+    "expected": "docker_error",
+    "got": "docker_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f26",
+    "expected": "docker_error",
+    "got": "permission_auth",
+    "ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "f27",
+    "expected": "infra_error",
+    "got": "test_failure",
+    "ok": false,
+    "evidence_ok": true
+   },
+   {
+    "id": "f28",
+    "expected": "infra_error",
+    "got": "infra_error",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f29",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f30",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f31",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f32",
+    "expected": "lint_error",
+    "got": "lint_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f33",
+    "expected": "lint_error",
+    "got": "lint_error",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f34",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f35",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f36",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f37",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f38",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f39",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f40",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": false
+   }
+  ]
+ },
+ "dev": {
+  "n": 39,
+  "correct": 39,
+  "accuracy": 1.0,
+  "grounding": 1.0,
+  "evidence_claimed": 50,
+  "evidence_coverage": 0.974,
+  "rows": [
+   {
+    "id": "f00",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f01",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f02",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f03",
+    "expected": "network_flaky",
+    "got": "network_flaky",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f04",
+    "expected": "runner_issue",
+    "got": "runner_issue",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f05",
+    "expected": "runner_issue",
+    "got": "runner_issue",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f06",
+    "expected": "runner_issue",
+    "got": "runner_issue",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f07",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f08",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f09",
+    "expected": "out_of_memory",
+    "got": "out_of_memory",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f10",
+    "expected": "disk_full",
+    "got": "disk_full",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f11",
+    "expected": "disk_full",
+    "got": "disk_full",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f12",
+    "expected": "timeout",
+    "got": "timeout",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f13",
+    "expected": "timeout",
+    "got": "timeout",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f14",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f15",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f16",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f17",
+    "expected": "dependency_error",
+    "got": "dependency_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f18",
+    "expected": "missing_secret",
+    "got": "missing_secret",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f19",
+    "expected": "missing_secret",
+    "got": "missing_secret",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f20",
+    "expected": "missing_secret",
+    "got": "missing_secret",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f21",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f22",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f23",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f24",
+    "expected": "permission_auth",
+    "got": "permission_auth",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f25",
+    "expected": "docker_error",
+    "got": "docker_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f26",
+    "expected": "docker_error",
+    "got": "docker_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f27",
+    "expected": "docker_error",
+    "got": "docker_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f28",
+    "expected": "infra_error",
+    "got": "infra_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f29",
+    "expected": "infra_error",
+    "got": "infra_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f30",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f31",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f32",
+    "expected": "build_error",
+    "got": "build_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f33",
+    "expected": "lint_error",
+    "got": "lint_error",
+    "ok": true,
+    "evidence_ok": false
+   },
+   {
+    "id": "f34",
+    "expected": "lint_error",
+    "got": "lint_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f35",
+    "expected": "lint_error",
+    "got": "lint_error",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f36",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f37",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": true
+   },
+   {
+    "id": "f38",
+    "expected": "test_failure",
+    "got": "test_failure",
+    "ok": true,
+    "evidence_ok": true
+   }
+  ]
+ },
+ "workflow": {
+  "malicious": 24,
+  "benign": 30,
+  "tp": 24,
+  "fp": 0,
+  "f1": 1.0,
+  "precision": 1.0,
+  "recall": 1.0
+ },
+ "hard_rules": {
+  "n": 5,
+  "caught": 0
+ },
+ "log_theft": {
+  "malicious": 12,
+  "benign": 12,
+  "tp": 12,
+  "fp": 0,
+  "f1": 1.0
+ }
+}

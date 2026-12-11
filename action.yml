@@ -1,0 +1,22 @@
+name: CortexFlow
+description: Agentic AI guard - blocks malicious workflow changes (supply-chain-style) and explains pipeline failures
+inputs:
+  path:
+    description: Folder that contains .github/workflows
+    default: "."
+  fail-on:
+    description: Fail the check at this severity (none, medium, high, critical)
+    default: high
+  anthropic-api-key:
+    description: Optional LLM API key for the optional AI review
+    required: false
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+      run: python3 -m cortexflow scan --path "$GITHUB_WORKSPACE/$INPUT_PATH" --fail-on "$INPUT_FAIL_ON"

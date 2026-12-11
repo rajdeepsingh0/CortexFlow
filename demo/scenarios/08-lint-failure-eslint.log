@@ -1,0 +1,14 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run npx eslint .
+  progress 0/6
+  progress 1/6
+/src/app.js
+  4:7  error  'x' is assigned a value but never used  no-unused-vars
+✖ 3 problems (3 errors, 0 warnings)
+##[error]Process completed with exit code 1.
+Post job cleanup.

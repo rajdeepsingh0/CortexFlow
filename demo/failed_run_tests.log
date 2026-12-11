@@ -1,0 +1,13 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run pytest
+  progress 0/6
+  progress 1/6
+FAILED tests/test_cart.py::test_total - AssertionError: assert 10 == 12
+=== 1 failed, 40 passed in 3.2s ===
+##[error]Process completed with exit code 1.
+Post job cleanup.

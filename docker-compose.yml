@@ -1,0 +1,147 @@
+name: cortexflow
+
+# LLM API settings come from the .env file (copy .env.example to .env and paste your key)
+x-ai-env: &ai-env
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  CORTEXFLOW_MODEL: ${CORTEXFLOW_MODEL:-}
+  CORTEXFLOW_FAST_MODEL: ${CORTEXFLOW_FAST_MODEL:-}
+  CORTEXFLOW_MAX_CALLS: ${CORTEXFLOW_MAX_CALLS:-}
+  CORTEXFLOW_CA_BUNDLE: ${CORTEXFLOW_CA_BUNDLE:-}
+  CORTEXFLOW_INSECURE_TLS: ${CORTEXFLOW_INSECURE_TLS:-}
+  CORTEXFLOW_ADMIN_KEY: ${CORTEXFLOW_ADMIN_KEY:-}
+  CORTEXFLOW_NOTIFY_TO: ${CORTEXFLOW_NOTIFY_TO:-}
+  CORTEXFLOW_NOTIFY_SECURITY: ${CORTEXFLOW_NOTIFY_SECURITY:-}
+  CORTEXFLOW_NOTIFY_ADMIN: ${CORTEXFLOW_NOTIFY_ADMIN:-}
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM: ${SMTP_FROM:-}
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  GITHUB_REPOSITORY: ${GITHUB_REPOSITORY:-}
+  CORTEXFLOW_WATCH_SECONDS: ${CORTEXFLOW_WATCH_SECONDS:-}
+
+services:
+  # ---- the dashboard (this is what start.bat launches) ----
+  dashboard:
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    command: ["serve", "--host", "0.0.0.0", "--port", "8080"]
+    environment: *ai-env
+    volumes:
+      - ./out:/out                   # approval queue shared with the CLI tools
+      - ${HEAL_DIR:-./workspace}:/repo   # the project the agent may repair (writable on purpose)
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8080}:8080"   # only reachable from YOUR computer; change the port in .env
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  # ---- one-shot tools: docker compose run --rm <name> ----
+  llm-check:                         # tests that your LLM API key works
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    command: ["llm-check"]
+    environment: *ai-env
+
+  demo:                              # runs the four built-in demos (uses the LLM if a key is set)
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    command: ["demo"]
+    environment: *ai-env
+    volumes:
+      - ./out:/out
+
+  bench:                             # runs ALL cases in demo/cases (rules only), accepts your own files
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    command: ["bench", "--dir", "/cases"]
+    volumes:
+      - ./demo/cases:/cases:ro
+
+  test:                              # runs the unit tests
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    entrypoint: ["python", "-m", "unittest", "discover", "-s", "/app/tests", "-v"]
+
+  scan:                              # scans a folder: set TARGET_REPO in .env (default: this folder)
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    command: ["scan", "--path", "/repo"]
+    environment: *ai-env
+    volumes:
+      - type: bind
+        source: ${TARGET_REPO:-.}
+        target: /repo
+        read_only: true
+      - ./out:/out
+
+  guard:                             # full CLI: analyse log files, or act on a real GitHub repo
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]   # helps when Docker cannot resolve names
+    environment:
+      <<: *ai-env
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      GITHUB_REPOSITORY: ${GITHUB_REPOSITORY:-}
+    volumes:
+      - type: bind
+        source: ${TARGET_REPO:-.}
+        target: /repo
+        read_only: true
+      - ./logs:/logs:ro
+      - ./out:/out
+
+
+  fix:                               # self-heal a REAL project folder: writes the repair into HEAL_DIR (undo with git)
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]
+    environment: *ai-env
+    volumes:
+      - type: bind
+        source: ${HEAL_DIR:-./workspace}
+        target: /repo                # writable on purpose: this is where the repair is applied
+      - ./logs:/logs:ro
+      - ./out:/out
+
+  incident-demo:                     # simulates failed runs: heal or contain, incident report, emails
+    profiles: ["tools"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]
+    command: ["incident-demo"]
+    environment: *ai-env
+    volumes:
+      - ./out:/out
+
+  watcher:                           # runs 24/7: checks GitHub for failed runs (at any time of day), responds, emails
+    profiles: ["watch"]
+    build: .
+    image: cortexflow:latest
+    dns: ["${DNS1:-8.8.8.8}", "${DNS2:-1.1.1.1}"]
+    command: ["watch", "--apply"]
+    environment: *ai-env
+    volumes:
+      - ./out:/out
+    restart: unless-stopped
