@@ -1,0 +1,12 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run integration
+  progress 0/4
+  progress 1/4
+Timed out waiting for the database to become ready
+##[error]Process completed with exit code 1.
+Post job cleanup.

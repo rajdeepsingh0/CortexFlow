@@ -1,0 +1,12 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run pytest
+  progress 0/6
+  progress 1/6
+The hosted runner encountered an error while running your job. (Error Type: Disconnect)
+##[error]Process completed with exit code 1.
+Post job cleanup.

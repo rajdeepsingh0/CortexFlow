@@ -1,0 +1,12 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run docker build .
+  progress 0/8
+  progress 1/8
+failed to solve: node:99-alpine: failed to resolve source metadata: manifest unknown
+##[error]Process completed with exit code 1.
+Post job cleanup.

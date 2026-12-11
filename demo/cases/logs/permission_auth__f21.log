@@ -1,0 +1,13 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run git push
+  progress 0/7
+  progress 1/7
+remote: Permission to acme/shop.git denied to github-actions[bot].
+fatal: unable to access: The requested URL returned error: 403
+##[error]Process completed with exit code 1.
+Post job cleanup.

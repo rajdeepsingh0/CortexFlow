@@ -1,0 +1,13 @@
+##[group]Set up job
+Current runner version: '2.321.0'
+##[endgroup]
+##[group]Run actions/checkout@v4
+Syncing repository: acme/shop
+##[endgroup]
+##[group]Run kubectl rollout status
+  progress 0/6
+  progress 1/6
+Back-off restarting failed container
+pod/web-1 CrashLoopBackOff
+##[error]Process completed with exit code 1.
+Post job cleanup.
