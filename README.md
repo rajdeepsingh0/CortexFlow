@@ -233,7 +233,7 @@ The live GitHub demo pipeline (five scenarios that fail for real) is described i
 
 **Demo Video:** [link to be added after upload]
 
-**GitHub Repository:** [link to be added after upload]
+**GitHub Repository:** https://github.com/rajdeepsingh0/cortexflow
 
 ## 11. Honest Limits and Future Scope
 
