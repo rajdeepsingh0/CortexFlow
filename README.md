@@ -220,7 +220,7 @@ CortexFlow/
 ├── Dockerfile, docker-compose.yml, *.bat
 ```
 
-## 10. Demo and Project Walkthrough (5 slides)
+## 10. Demo and Project Walkthrough
 
 1. A pipeline run fails for a real reason (flaky network on the first attempt).
 2. CortexFlow reads the log, finds the cause with quoted evidence, re-runs only the failed job, and the run goes green.
@@ -231,7 +231,7 @@ CortexFlow/
 
 The live GitHub demo pipeline (five scenarios that fail for real) is described in `DEMO_REPO_GUIDE.md`. Try it offline: `incident-demo.bat`, or the Simulate buttons in the dashboard.
 
-**Walkthrough slides (5 slides, architecture first):** [link to be added after sharing the deck]
+**Demo video (2 min 33 s):** [`docs/CortexFlow-demo-video.mp4`](docs/CortexFlow-demo-video.mp4). It opens with what the solution does and the architecture, then shows the real dashboard: an ordinary failure healed, an attack blocked, and the Admin approving a secret revocation. The recording uses the built-in GitHub stand-in and rules only (no API key), and says so on screen.
 
 **GitHub Repository:** https://github.com/rajdeepsingh0/cortexflow
 
